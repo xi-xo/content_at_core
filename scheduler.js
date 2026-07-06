@@ -1,0 +1,27 @@
+
+export const startScheduler = async (queue) => {
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    let activeTaskCount = 0;
+    
+    while (true) {
+        if (activeTaskCount < 5){
+        } else {
+            await wait(100);
+            continue;
+        }
+        const nextTask = queue.nextTask()
+        if (nextTask !== null) {
+            activeTaskCount++
+            nextTask.run(() => {
+                activeTaskCount--
+            })
+        } else {
+            await wait(100)
+            continue;
+        };
+        
+    }
+}
+
+
+
