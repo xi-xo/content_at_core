@@ -1,20 +1,21 @@
-import { Task, TaskQueue } from './task.js';
+import { Task } from './task.js';
+import { TaskQueue } from './taskQueue.js';
 import { monotonicFactory } from 'ulid';
 import { priorityOrganiser } from './utils/priorityOrganiser.js';
 import { startScheduler } from './scheduler.js';
 
-export const createUserId = () => {
+const createUserId = () => {
     const ulid = monotonicFactory();
     const id = ulid();
     return id;
 }
 
-export const fetchUserPriority = (priority) => {
+const fetchUserPriority = (priority) => {
     const userPriorityTask = priorityOrganiser(priority);
     return userPriorityTask;
 }
 
-export const createNewTask = ({topic, time, priority}) => {
+const createNewTask = ({topic, time, priority}) => {
     if (!topic || !time) return 'input is missing'
     const id = createUserId()
     const status = 'pending'
@@ -24,16 +25,10 @@ export const createNewTask = ({topic, time, priority}) => {
 }
 
 
-export const createQueue = () => {
-    const queue = new TaskQueue();
-    return queue;
-}
-
-const queue = createQueue();
+const queue = new TaskQueue();
 
 
-
-export const addTaskToQueue = (queue, {topic, time, priority}) => {
+const addTaskToQueue = (queue, {topic, time, priority}) => {
     const task = createNewTask({topic, time, priority});
     queue.addTask(task)
     return task;

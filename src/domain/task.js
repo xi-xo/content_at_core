@@ -86,4 +86,4 @@ class TaskQueue {
     }
 }
 
-export { Task, TaskQueue }
+export { Task }
