@@ -1,8 +1,8 @@
-import { Task } from './task.js';
-import { TaskQueue } from './taskQueue.js';
+import { Task } from '../domain/task.js';
+import { TaskQueue } from '../service/taskQueue.js';
 import { monotonicFactory } from 'ulid';
-import { priorityOrganiser } from './utils/priorityOrganiser.js';
-import { startScheduler } from './scheduler.js';
+import { priorityOrganiser } from '../../utils/priorityOrganiser.js';
+import { startScheduler } from '../data/scheduler.js';
 
 const createUserId = () => {
     const ulid = monotonicFactory();

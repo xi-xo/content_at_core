@@ -1,4 +1,4 @@
-import { scriptTimeCalculator } from "./utils/scriptTimeCalculator.js";
+import { scriptTimeCalculator } from "../../utils/scriptTimeCalculator.js";
 
 
 class Task{
