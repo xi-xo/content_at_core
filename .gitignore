@@ -1,0 +1,14 @@
+// External dependencies
+node_modules/
+
+// TypreScript build output
+dist/
+
+// Application Secrets & Credentials
+.env
+.env.local
+
+
+// Test Logs & Coverage Reports
+coverage/
+*.log

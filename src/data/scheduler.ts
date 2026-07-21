@@ -1,6 +1,6 @@
 
-export const startScheduler = async (queue) => {
-    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+export const startScheduler = async (queue: any) => {
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     let activeTaskCount = 0;
     
     while (true) {
@@ -22,6 +22,3 @@ export const startScheduler = async (queue) => {
         
     }
 }
-
-
-

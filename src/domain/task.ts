@@ -2,9 +2,14 @@ import { scriptTimeCalculator } from "../../utils/scriptTimeCalculator.js";
 
 
 class Task{
+    id: string;
+    topic: string;
+    time: number;
+    status: string;
+    priority: string;
     static STATUS = {complete: 'completed', failed: 'failed', pending: 'pending', retrying: 'retrying', running: 'running'}
-    static PRIORITY = {1: 1, 2: 2, 3: 3}
-    constructor(id, topic, time, status, priority ) {
+    static PRIORITY = {1: 'high', 2: 'medium', 3: 'low'}
+    constructor(id: string, topic: string, time: number, status: string, priority: string) {
         this.id = id;
         this.topic = topic;
         this.time = time;
@@ -22,15 +27,13 @@ class Task{
         }
     }
 
-    async run(onComplete) {
-        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) 
+    async run(onComplete: () => void) {
+        const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)) 
         this.status = 'running'
         console.log(this.status);
         
         await wait(scriptTimeCalculator(this.time))
-        this.status = 'completed'
-        console.log(this.status);
-        
+        this.status = 'completed'        
         onComplete()
     }
 }

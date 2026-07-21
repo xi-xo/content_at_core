@@ -1,24 +1,27 @@
 class TaskQueue {
+    tasksBucketAdmin1: any[];
+    tasksBucketPremium2: any[];
+    tasksBucketFree3: any[];
     constructor() {
         this.tasksBucketAdmin1 = []
         this.tasksBucketPremium2 = []
         this.tasksBucketFree3 = []
     }
 
-    addTask(task) {
+    addTask(task: any) {
         const priority = task.priority
         switch (priority) {
-            case 1: {
+            case "admin": {
                 this.tasksBucketAdmin1.push(task);
                 return 'Task has been added to tasksBucketAdmin1'
                 break;
             }
-            case 2: {
+            case "premium": {
                 this.tasksBucketPremium2.push(task);
                 return 'Task has been added to tasksBucketPremium2'
                 break;
             }
-            case 3: {
+            case "free": {
                 this.tasksBucketFree3.push(task);
                 return 'Task has been added to tasksBucketFree3'
                 break;

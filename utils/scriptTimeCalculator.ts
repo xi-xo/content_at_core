@@ -1,4 +1,4 @@
-export const scriptTimeCalculator = (time) => {
+export const scriptTimeCalculator = (time: number) => {
     const totalWords = 150;
     const millisecondsPerWord = 0.033
     const oneSecondInMilliseconds = 1000;
