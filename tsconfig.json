@@ -1,0 +1,32 @@
+{
+    "compilerOptions": {
+        /* Environment & Runtime */
+        "target": "es2022",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "lib": ["ES2022", "DOM"],
+        "types": ["node"],
+
+        /* Directories */
+        "rootDir": "./",
+        "outDir": "./dist",
+
+        /* Strictness & Quality (Crucial for handling unpredictable AI schemas) */
+        // "strict": true,
+        // "noImplicitAny": true,
+        // "strictNullChecks": true,
+        // "noUnusedParameters": true,
+        // "noImplicitReturns": true,
+        // "noFallthroughCasesInSwitch": true,
+
+        /* Interoperability & Optimisation */
+        // "esModuleInterop": true,
+        // "skipLibCheck": true,
+        // "forceConsistentCasingInFileNames": true,
+        // "resolveJsonModule": true
+
+
+    },
+    "include": ["./src", "./utils"],
+    "exclude": ["node_modules", "dist"]
+}

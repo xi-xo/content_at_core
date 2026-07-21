@@ -1,5 +1,15 @@
 {
+  "name": "content-a-beta-backend",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/presentation/index.js"
+  },
   "dependencies": {
     "ulid": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2"
   }
 }
